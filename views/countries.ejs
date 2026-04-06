@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('partials/head') %></head>
+<body>
+  <header class="site-header">
+    <h1>Weather & Countries</h1>
+  </header>
+  <%- include('partials/nav') %>
+  <main class="container py-4">
+    <h2 class="section-title mb-4">All Countries</h2>
+
+    <div class="row g-4">
+      <div class="col-md-5">
+        <div class="info-card">
+          <h3 class="info-card-title">Select a Country</h3>
+          <form action="/country" method="POST">
+            <div class="mb-3">
+              <label for="country" class="form-label">Country</label>
+              <select class="form-select" id="country" name="country">
+                <% countries.forEach(c => { %>
+                  <option value="<%= c.name %>"><%= c.flag %> <%= c.name %></option>
+                <% }) %>
+              </select>
+            </div>
+            <button type="submit" class="btn-main">View Details</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-md-7">
+        <div class="info-card">
+          <h3 class="info-card-title">Countries List (<%= countries.length %> total)</h3>
+          <div class="country-list">
+            <% countries.forEach(c => { %>
+              <div class="country-item">
+                <span class="country-flag"><%= c.flag %></span>
+                <span class="country-name"><%= c.name %></span>
+                <span class="country-region"><%= c.region %></span>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>

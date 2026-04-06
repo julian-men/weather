@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><%- include('partials/head') %></head>
+<body>
+  <header class="site-header">
+    <h1>Weather & Countries</h1>
+    <p>Search for weather or explore countries around the world</p>
+  </header>
+  <%- include('partials/nav') %>
+  <main class="container py-4">
+    <div class="row g-4">
+
+      <div class="col-md-6">
+        <div class="info-card">
+          <h2 class="info-card-title">Search Weather</h2>
+          <p>Enter a city name to get the current weather conditions.</p>
+          <form action="/weather" method="POST" class="mt-3">
+            <div class="mb-3">
+              <label for="city" class="form-label">City Name</label>
+              <input type="text" class="form-control" id="city" name="city" placeholder="e.g. New York" required>
+            </div>
+            <button type="submit" class="btn-main">Get Weather</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="info-card">
+          <h2 class="info-card-title">Explore Countries</h2>
+          <p>Browse all countries and view details like capital, population, languages, and more.</p>
+          <a href="/countries" class="btn-main mt-3 d-inline-block">View All Countries</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>
